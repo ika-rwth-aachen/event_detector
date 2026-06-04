@@ -32,6 +32,7 @@ find_package(rclcpp_components REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(rosbag2_cpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(shadow_mode_detection_eval_msgs REQUIRED)
 find_package(shape_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
@@ -85,6 +86,7 @@ ament_target_dependencies(${PROJECT_NAME}_lib
   rclcpp_lifecycle
   rosbag2_cpp
   sensor_msgs
+  shadow_mode_detection_eval_msgs
   shape_msgs
   std_msgs
   std_srvs
@@ -120,6 +122,7 @@ ament_export_dependencies(
   rclcpp_lifecycle
   rosbag2_cpp
   sensor_msgs
+  shadow_mode_detection_eval_msgs
   shape_msgs
   std_msgs
   std_srvs

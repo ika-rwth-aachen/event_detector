@@ -141,6 +141,7 @@ The event detector natively supports most common ROS message types, see the list
 - [nav_msgs](https://index.ros.org/p/nav_msgs)
 - [perception_msgs](https://github.com/ika-rwth-aachen/perception_interfaces)
 - [sensor_msgs](https://index.ros.org/p/sensor_msgs)
+- [shadow_mode_detection_eval_msgs](https://gitlab.ika.rwth-aachen.de/fb-fi/definitions/application_monitoring_interfaces)
 - [shape_msgs](https://index.ros.org/p/shape_msgs)
 - [std_msgs](https://index.ros.org/p/std_msgs)
 - [stereo_msgs](https://index.ros.org/p/stereo_msgs)

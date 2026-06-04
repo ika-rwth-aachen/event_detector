@@ -105,6 +105,9 @@ SOFTWARE.
 #include <sensor_msgs/msg/relative_humidity.hpp>
 #include <sensor_msgs/msg/temperature.hpp>
 #include <sensor_msgs/msg/time_reference.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/aggregated_metrics.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/detection_eval_metrics.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/frame_metrics.hpp>
 #include <shape_msgs/msg/mesh_triangle.hpp>
 #include <shape_msgs/msg/mesh.hpp>
 #include <shape_msgs/msg/plane.hpp>
