@@ -125,6 +125,7 @@ DATATYPE(sensor_msgs::msg::TimeReference,                               sensor_m
 DATATYPE(shadow_mode_detection_eval_msgs::msg::AggregatedMetrics,       shadow_mode_detection_eval_msgs__AggregatedMetrics)
 DATATYPE(shadow_mode_detection_eval_msgs::msg::DetectionEvalMetrics,    shadow_mode_detection_eval_msgs__DetectionEvalMetrics)
 DATATYPE(shadow_mode_detection_eval_msgs::msg::FrameMetrics,            shadow_mode_detection_eval_msgs__FrameMetrics)
+DATATYPE(shadow_mode_detection_eval_msgs::msg::ModelInfo,               shadow_mode_detection_eval_msgs__ModelInfo)
 DATATYPE(shape_msgs::msg::Mesh,                                         shape_msgs__Mesh)
 DATATYPE(shape_msgs::msg::MeshTriangle,                                 shape_msgs__MeshTriangle)
 DATATYPE(shape_msgs::msg::Plane,                                        shape_msgs__Plane)

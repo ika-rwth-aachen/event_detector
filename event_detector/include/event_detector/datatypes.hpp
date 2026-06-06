@@ -108,6 +108,7 @@ SOFTWARE.
 #include <shadow_mode_detection_eval_msgs/msg/aggregated_metrics.hpp>
 #include <shadow_mode_detection_eval_msgs/msg/detection_eval_metrics.hpp>
 #include <shadow_mode_detection_eval_msgs/msg/frame_metrics.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/model_info.hpp>
 #include <shape_msgs/msg/mesh_triangle.hpp>
 #include <shape_msgs/msg/mesh.hpp>
 #include <shape_msgs/msg/plane.hpp>
