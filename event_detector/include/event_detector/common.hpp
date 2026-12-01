@@ -65,9 +65,25 @@ struct HasRosHeader : HasRosHeaderNo {};
 template <typename T>
 struct HasRosHeader<T, decltype(T::header)> : HasRosHeaderYes {};
 
+/**
+ * @brief Checks whether a ROS message has a `header` member of type `std_msgs::msg::Header`.
+ *
+ * @tparam  T  ROS message type
+ *
+ * @return  true if the message has a ROS header, false otherwise
+ */
 template <typename T>
 bool hasRosHeader(const T&);
 
+/**
+ * @brief Returns a tag object indicating whether a ROS message has a `header` member of type `std_msgs::msg::Header`.
+ *
+ * Used for tag dispatching between overloads for ROS messages with and without header.
+ *
+ * @tparam  T  ROS message type
+ *
+ * @return  tag object derived from `HasRosHeaderYes` if the message has a ROS header, from `HasRosHeaderNo` otherwise
+ */
 template <typename T>
 HasRosHeader<T> getHasRosHeader(const T&);
 

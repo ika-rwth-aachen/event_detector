@@ -8,6 +8,12 @@
 
 #include "event_detector/BufferManager.hpp"
 
+/**
+ * @brief Tests that buffered messages are returned in chronological order.
+ *
+ * Inserts shuffled messages from two clients and checks retrieval of all messages,
+ * of messages filtered by client, and of messages filtered by time range and sample count.
+ */
 TEST(event_detector, buffer_order_test) {
   event_detector::BufferManager manager;
 
@@ -67,6 +73,14 @@ TEST(event_detector, buffer_order_test) {
   }
 }
 
+/**
+ * @brief Initializes ROS and runs all unit tests.
+ *
+ * @param   argc  number of command line arguments
+ * @param   argv  command line arguments
+ *
+ * @return  0 if all tests passed, 1 otherwise
+ */
 int main(int argc, char** argv) {
   rclcpp::init(argc, argv);  // to use rclcpp::Clock
   testing::InitGoogleTest(&argc, argv);

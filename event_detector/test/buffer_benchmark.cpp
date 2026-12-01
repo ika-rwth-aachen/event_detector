@@ -8,6 +8,11 @@
 
 #include "event_detector/BufferManager.hpp"
 
+/**
+ * @brief Reads the sample point cloud from the test rosbag.
+ *
+ * @return  sample point cloud message
+ */
 sensor_msgs::msg::PointCloud2 readSamplePointcloud() {
   rclcpp::get_logger("rosbag2_storage").set_level(rclcpp::Logger::Level::Fatal);
   rosbag2_cpp::Reader reader;
@@ -23,6 +28,11 @@ sensor_msgs::msg::PointCloud2 readSamplePointcloud() {
   return deserialized_msg;
 }
 
+/**
+ * @brief Benchmarks inserting point clouds into an empty buffer.
+ *
+ * @param   state  benchmark state, `state.range(0)` is the number of inserted messages
+ */
 static void insert_pointclouds(benchmark::State& state) {
   sensor_msgs::msg::PointCloud2 msg = readSamplePointcloud();
 
@@ -46,6 +56,11 @@ static void insert_pointclouds(benchmark::State& state) {
   }
 }
 
+/**
+ * @brief Benchmarks inserting poses into an empty buffer.
+ *
+ * @param   state  benchmark state, `state.range(0)` is the number of inserted messages
+ */
 static void insert_poses(benchmark::State& state) {
   std::vector<geometry_msgs::msg::PoseStamped::SharedPtr> messages;
   for (int i = 0; i < state.range(0); ++i) {
@@ -67,6 +82,11 @@ static void insert_poses(benchmark::State& state) {
   }
 }
 
+/**
+ * @brief Benchmarks retrieving the latest poses from a buffer filled with 30 seconds of 100 Hz data.
+ *
+ * @param   state  benchmark state, `state.range(0)` is the number of retrieved messages
+ */
 static void retrieve_poses_from_buffer(benchmark::State& state) {
   // 30 seconds of data with 100 Hz
   event_detector::BufferManager manager;
@@ -85,6 +105,11 @@ static void retrieve_poses_from_buffer(benchmark::State& state) {
   }
 }
 
+/**
+ * @brief Benchmarks retrieving the latest point clouds from a buffer filled with 30 seconds of 10 Hz data.
+ *
+ * @param   state  benchmark state, `state.range(0)` is the number of retrieved messages
+ */
 static void retrieve_pointclouds_from_buffer(benchmark::State& state) {
   sensor_msgs::msg::PointCloud2 pcl = readSamplePointcloud();
 
@@ -105,11 +130,23 @@ static void retrieve_pointclouds_from_buffer(benchmark::State& state) {
   }
 }
 
+/// @brief Registers insert_poses() for 1 to 1024 messages in powers of two.
 BENCHMARK(insert_poses)->RangeMultiplier(2)->Range(1, 1 << 10);
+/// @brief Registers insert_pointclouds() for 1 to 1024 messages in powers of two.
 BENCHMARK(insert_pointclouds)->RangeMultiplier(2)->Range(1, 1 << 10);
+/// @brief Registers retrieve_pointclouds_from_buffer() for 1 to 1024 messages in powers of two.
 BENCHMARK(retrieve_pointclouds_from_buffer)->RangeMultiplier(2)->Range(1, 1 << 10);
+/// @brief Registers retrieve_poses_from_buffer() for 1 to 1024 messages in powers of two.
 BENCHMARK(retrieve_poses_from_buffer)->RangeMultiplier(2)->Range(1, 1 << 10);
 
+/**
+ * @brief Initializes ROS and runs all registered benchmarks.
+ *
+ * @param   argc  number of command line arguments
+ * @param   argv  command line arguments
+ *
+ * @return  0 on completion
+ */
 int main(int argc, char** argv) {
   rclcpp::init(argc, argv);  // to use rclcpp::Clock
   ::benchmark::Initialize(&argc, argv);
