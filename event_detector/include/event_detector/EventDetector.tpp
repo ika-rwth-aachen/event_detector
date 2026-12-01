@@ -6,8 +6,10 @@
 namespace event_detector {
 
 template <typename T>
-void EventDetector::insertPassthrough(const std::shared_ptr<const T>& sample, const std::string& client_id,
-                                      const std::string& topic, std::optional<rclcpp::Time> stamp_override) {
+void EventDetector::insertPassthrough(const std::shared_ptr<const T>& sample,
+                                      const std::string& client_id,
+                                      const std::string& topic,
+                                      std::optional<rclcpp::Time> stamp_override) {
   std::shared_lock lock{reconfigure_mutex_};
 
   rclcpp::Time stamp = stamp_override.value_or(this->getSampleStamp(*sample));

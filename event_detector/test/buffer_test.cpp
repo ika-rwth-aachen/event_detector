@@ -29,8 +29,9 @@ TEST(event_detector, buffer_order_test) {
   manager.geometry_msgs__PoseStamped.update({conn1, conn2});
 
   for (auto& m : messages) {
-    manager.geometry_msgs__PoseStamped.insert(m, m->header.stamp, (m->header.stamp.nanosec % 2) ? "test_client_odd" : "test_client_even",
-                        (m->header.stamp.nanosec % 2) ? "test_topic_odd" : "test_topic_even", false);
+    manager.geometry_msgs__PoseStamped.insert(m, m->header.stamp,
+                                              (m->header.stamp.nanosec % 2) ? "test_client_odd" : "test_client_even",
+                                              (m->header.stamp.nanosec % 2) ? "test_topic_odd" : "test_topic_even", false);
   }
 
   {
@@ -51,7 +52,7 @@ TEST(event_detector, buffer_order_test) {
   }
   {
     auto result = manager.geometry_msgs__PoseStamped.get(3, rclcpp::Time(0, 11, RCL_ROS_TIME), rclcpp::Time(0, 15, RCL_ROS_TIME),
-                                   "test_client_odd", "");
+                                                         "test_client_odd", "");
     ASSERT_EQ(result.size(), 3u);
     ASSERT_EQ(result[0].msg->header.stamp.nanosec, 11u);
     ASSERT_EQ(result[1].msg->header.stamp.nanosec, 13u);
@@ -59,7 +60,7 @@ TEST(event_detector, buffer_order_test) {
   }
   {
     auto result = manager.geometry_msgs__PoseStamped.get(2, rclcpp::Time(0, 11, RCL_ROS_TIME), rclcpp::Time(0, 15, RCL_ROS_TIME),
-                                   "test_client_odd", "");
+                                                         "test_client_odd", "");
     ASSERT_EQ(result.size(), 2u);
     ASSERT_EQ(result[0].msg->header.stamp.nanosec, 13u);
     ASSERT_EQ(result[1].msg->header.stamp.nanosec, 15u);

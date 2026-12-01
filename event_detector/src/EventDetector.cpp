@@ -12,13 +12,11 @@
 #include <rclcpp_components/register_node_macro.hpp>
 #include <thread>
 
-namespace event_detector
-{
+namespace event_detector {
 
 EventDetector::EventDetector(rclcpp::NodeOptions options)
     : rclcpp_lifecycle::LifecycleNode(
-          "event_detector",
-          options.allow_undeclared_parameters(true).automatically_declare_parameters_from_overrides(true)),
+          "event_detector", options.allow_undeclared_parameters(true).automatically_declare_parameters_from_overrides(true)),
       time_source_(std::make_shared<rclcpp::TimeSource>()) {
   RCLCPP_INFO(this->get_logger(), "Transitioned to state '%s' (%d), waiting to be configured (%d)",
               this->get_current_state().label().c_str(), this->get_current_state().id(),
@@ -60,8 +58,7 @@ void EventDetector::loadClientParameters() {
     this->get_parameter_or("client_params." + client + ".base_frame", connection.base_frame, std::string{});
     this->get_parameter_or("client_params." + client + ".tf_prefix", connection.tf_prefix, std::string{});
     this->get_parameter_or("client_params." + client + ".buffer_all_tf", connection.buffer_all_tf, false);
-    this->get_parameter_or("client_params." + client + ".buffer_all_tf_static", connection.buffer_all_tf_static,
-                           false);
+    this->get_parameter_or("client_params." + client + ".buffer_all_tf_static", connection.buffer_all_tf_static, false);
     // parse data entries
     std::vector<std::string> data_types;
     this->get_parameter_or("client_params." + client + ".data_types", data_types, {});
@@ -185,11 +182,11 @@ void EventDetector::setup() {
               buffer_config_.default_queue_size);
 
   // set up parameter change callbacks
-  callback_handle_ = this->add_on_set_parameters_callback(
-      std::bind(&EventDetector::onParametersSetCallback, this, std::placeholders::_1));
+  callback_handle_ =
+      this->add_on_set_parameters_callback(std::bind(&EventDetector::onParametersSetCallback, this, std::placeholders::_1));
   parameters_client_ = std::make_shared<rclcpp::SyncParametersClient>(this);
-  param_sub_ = std::move(parameters_client_->on_parameter_event(
-      std::bind(&EventDetector::postParameterSetCallback, this, std::placeholders::_1)));
+  param_sub_ = std::move(
+      parameters_client_->on_parameter_event(std::bind(&EventDetector::postParameterSetCallback, this, std::placeholders::_1)));
 }
 
 void EventDetector::registerClients() {
@@ -210,34 +207,32 @@ void EventDetector::registerClients() {
   RCLCPP_DEBUG(this->get_logger(), buffer_manager_->getInfo().c_str());
 
 // update subscriptions for each type
-#define DATATYPE(TYPE, VAR)                                                                                   \
-  {                                                                                                           \
-    std::map<std::string, rclcpp::Subscription<TYPE>::ConstSharedPtr> new_subscribers_;                            \
-    for (auto& client : connected_clients_) {                                                                 \
-      for (const auto& [topic, buffer_time, queue_size] : client.VAR) {                                       \
-        if (topic == kTransformationTopic || topic == kStaticTransformationTopic)                             \
-          continue; /* transform are special case */                                                          \
-        std::function<void(const std::shared_ptr<const TYPE>&)> buffer_callback =                             \
-            std::bind(&EventDetector::insertPassthrough<TYPE>, this, std::placeholders::_1, client.id, topic, \
-                      std::optional<rclcpp::Time>());                                                         \
-        new_subscribers_[topic] = VAR##_subscribers_.find(topic) != VAR##_subscribers_.end()                  \
-                                      ? VAR##_subscribers_[topic]                                             \
-                                      : this->create_subscription<TYPE>(topic, queue_size, buffer_callback);  \
-        RCLCPP_INFO(this->get_logger(),                                                                       \
-                    "Subscribed to '%s' on topic '%s' (buffer time: %.1fs, "                                  \
-                    "queue size: %d)",                                                                        \
-                    rosidl_generator_traits::data_type<TYPE>(), topic.c_str(), buffer_time, queue_size);      \
-      }                                                                                                       \
-    }                                                                                                         \
-                                                                                                              \
-    std::swap(VAR##_subscribers_, new_subscribers_);                                                          \
+#define DATATYPE(TYPE, VAR)                                                                                                  \
+  {                                                                                                                          \
+    std::map<std::string, rclcpp::Subscription<TYPE>::ConstSharedPtr> new_subscribers_;                                      \
+    for (auto& client : connected_clients_) {                                                                                \
+      for (const auto& [topic, buffer_time, queue_size] : client.VAR) {                                                      \
+        if (topic == kTransformationTopic || topic == kStaticTransformationTopic) continue; /* transform are special case */ \
+        std::function<void(const std::shared_ptr<const TYPE>&)> buffer_callback =                                            \
+            std::bind(&EventDetector::insertPassthrough<TYPE>, this, std::placeholders::_1, client.id, topic,                \
+                      std::optional<rclcpp::Time>());                                                                        \
+        new_subscribers_[topic] = VAR##_subscribers_.find(topic) != VAR##_subscribers_.end()                                 \
+                                      ? VAR##_subscribers_[topic]                                                            \
+                                      : this->create_subscription<TYPE>(topic, queue_size, buffer_callback);                 \
+        RCLCPP_INFO(this->get_logger(),                                                                                      \
+                    "Subscribed to '%s' on topic '%s' (buffer time: %.1fs, "                                                 \
+                    "queue size: %d)",                                                                                       \
+                    rosidl_generator_traits::data_type<TYPE>(), topic.c_str(), buffer_time, queue_size);                     \
+      }                                                                                                                      \
+    }                                                                                                                        \
+                                                                                                                             \
+    std::swap(VAR##_subscribers_, new_subscribers_);                                                                         \
   }
 #include "event_detector/datatypes.macro"
 #undef DATATYPE
   // dummy subscription to trigger removal of expired weak_ptrs from callback
   // group subscription_ptrs (see https://github.com/ros2/rclcpp/blob/a19ad2134b17d4f00dc600aed4d897bb7b32b77f/rclcpp/src/rclcpp/callback_group.cpp#L183)
-  this->create_subscription<geometry_msgs::msg::PoseStamped>("dummy", 1,
-                                                             [](geometry_msgs::msg::PoseStamped::SharedPtr) {});
+  this->create_subscription<geometry_msgs::msg::PoseStamped>("dummy", 1, [](geometry_msgs::msg::PoseStamped::SharedPtr) {});
 }
 
 void EventDetector::initializeBufferFromBag() {
@@ -257,19 +252,17 @@ void EventDetector::initializeBufferFromBag() {
       } else {
         // find client that message belongs to and insert it into its buffer
         for (const ClientConnection& client : connected_clients_) {
-          auto pred = [&m](const std::tuple<std::string, double, int>& elem) {
-            return m->topic_name == std::get<0>(elem);
-          };
-#define DATATYPE(TYPE, VAR)                                                                                \
-  if (std::find_if(client.VAR.begin(), client.VAR.end(), pred) != client.VAR.end()) {                      \
-    std::shared_ptr<TYPE> deserialized_msg = std::make_shared<TYPE>();                                     \
-    rclcpp::SerializedMessage extracted_serialized_msg(*m->serialized_data);                               \
-    rclcpp::Serialization<TYPE> serialization;                                                             \
-    serialization.deserialize_message(&extracted_serialized_msg, deserialized_msg.get());                  \
-    this->insertPassthrough<TYPE>(deserialized_msg, client.id, m->topic_name,                              \
+          auto pred = [&m](const std::tuple<std::string, double, int>& elem) { return m->topic_name == std::get<0>(elem); };
+#define DATATYPE(TYPE, VAR)                                                                                    \
+  if (std::find_if(client.VAR.begin(), client.VAR.end(), pred) != client.VAR.end()) {                          \
+    std::shared_ptr<TYPE> deserialized_msg = std::make_shared<TYPE>();                                         \
+    rclcpp::SerializedMessage extracted_serialized_msg(*m->serialized_data);                                   \
+    rclcpp::Serialization<TYPE> serialization;                                                                 \
+    serialization.deserialize_message(&extracted_serialized_msg, deserialized_msg.get());                      \
+    this->insertPassthrough<TYPE>(deserialized_msg, client.id, m->topic_name,                                  \
                                   std::optional<rclcpp::Time>(rclcpp::Time(m->recv_timestamp, RCL_ROS_TIME))); \
-    msg_count_without_tf++;                                                                                \
-    break;                                                                                                 \
+    msg_count_without_tf++;                                                                                    \
+    break;                                                                                                     \
   }
 #include "event_detector/datatypes.macro"
 #undef DATATYPE
@@ -283,7 +276,8 @@ void EventDetector::initializeBufferFromBag() {
 }
 
 void EventDetector::insertTransformPassthrough(const std::shared_ptr<const tf2_msgs::msg::TFMessage>& transforms,
-                                               const std::string& topic, std::optional<rclcpp::Time> stamp_override) {
+                                               const std::string& topic,
+                                               std::optional<rclcpp::Time> stamp_override) {
   std::shared_lock lock{reconfigure_mutex_};
 
   string_map<std::shared_ptr<tf2_msgs::msg::TFMessage>> client_transforms;
@@ -295,8 +289,8 @@ void EventDetector::insertTransformPassthrough(const std::shared_ptr<const tf2_m
     for (const auto& client : connected_clients_) {
       bool should_buffer_dynamic = (topic == kTransformationTopic) && client.buffer_all_tf;
       bool should_buffer_static = (topic == kStaticTransformationTopic) && client.buffer_all_tf_static;
-      bool should_buffer_due_to_prefix = !should_buffer_dynamic && !should_buffer_static &&
-                                         !client.tf_prefix.empty() && tf.child_frame_id.rfind(client.tf_prefix, 0) == 0;
+      bool should_buffer_due_to_prefix = !should_buffer_dynamic && !should_buffer_static && !client.tf_prefix.empty() &&
+                                         tf.child_frame_id.rfind(client.tf_prefix, 0) == 0;
 
       if (!should_buffer_dynamic && !should_buffer_static && !should_buffer_due_to_prefix) {
         continue;
@@ -372,10 +366,9 @@ rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn EventD
     std::shared_lock lock{reconfigure_mutex_};
 
     // Attach the node interfaces to the TimeSource
-    time_source_->attachNode(this->get_node_base_interface(), this->get_node_topics_interface(),
-                             this->get_node_graph_interface(), this->get_node_services_interface(),
-                             this->get_node_logging_interface(), this->get_node_clock_interface(),
-                             this->get_node_parameters_interface());
+    time_source_->attachNode(this->get_node_base_interface(), this->get_node_topics_interface(), this->get_node_graph_interface(),
+                             this->get_node_services_interface(), this->get_node_logging_interface(),
+                             this->get_node_clock_interface(), this->get_node_parameters_interface());
 
     this->loadParameters();
     this->setup();
@@ -398,8 +391,7 @@ rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn EventD
     analysis_manager_->toggleAnalysis(true, true);
   }
 
-  RCLCPP_INFO(this->get_logger(), "Transitioned to state 'active' (%d)",
-              lifecycle_msgs::msg::State::PRIMARY_STATE_ACTIVE);
+  RCLCPP_INFO(this->get_logger(), "Transitioned to state 'active' (%d)", lifecycle_msgs::msg::State::PRIMARY_STATE_ACTIVE);
 
   return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
 }
@@ -415,8 +407,7 @@ rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn EventD
     analysis_manager_->toggleAnalysis(false, false);
   }
 
-  RCLCPP_INFO(this->get_logger(), "Transitioned to state 'inactive' (%d)",
-              lifecycle_msgs::msg::State::PRIMARY_STATE_INACTIVE);
+  RCLCPP_INFO(this->get_logger(), "Transitioned to state 'inactive' (%d)", lifecycle_msgs::msg::State::PRIMARY_STATE_INACTIVE);
 
   return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
 }

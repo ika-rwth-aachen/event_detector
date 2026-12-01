@@ -34,14 +34,12 @@ void BufferManager::unlockBuffers(const bool is_write) {
   std::unique_lock<std::mutex> lock(buffer_lock_mutex_);
   if (is_write) {
     buffer_lock_n_threads_--;
-    RCLCPP_DEBUG(rclcpp::get_logger("event_detector"),
-                 "unlockBuffers(is_write=true): buffer_lock_n_threads_ = %d -> %d", buffer_lock_n_threads_ + 1,
-                 buffer_lock_n_threads_);
+    RCLCPP_DEBUG(rclcpp::get_logger("event_detector"), "unlockBuffers(is_write=true): buffer_lock_n_threads_ = %d -> %d",
+                 buffer_lock_n_threads_ + 1, buffer_lock_n_threads_);
   } else {
     buffer_lock_n_threads_++;
-    RCLCPP_DEBUG(rclcpp::get_logger("event_detector"),
-                 "unlockBuffers(is_write=false): buffer_lock_n_threads_ = %d -> %d", buffer_lock_n_threads_ - 1,
-                 buffer_lock_n_threads_);
+    RCLCPP_DEBUG(rclcpp::get_logger("event_detector"), "unlockBuffers(is_write=false): buffer_lock_n_threads_ = %d -> %d",
+                 buffer_lock_n_threads_ - 1, buffer_lock_n_threads_);
   }
   lock.unlock();
   buffer_lock_condition_variable_.notify_all();

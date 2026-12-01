@@ -24,8 +24,7 @@ void DifferenceBasedBuffer<T, C, D>::push_front(const T& val, const C& stamp) {
 }
 
 template <typename T, typename C, typename D>
-void DifferenceBasedBuffer<T, C, D>::insert(typename StampedDeque<T, C>::const_iterator position, const T& val,
-                                            const C& stamp) {
+void DifferenceBasedBuffer<T, C, D>::insert(typename StampedDeque<T, C>::const_iterator position, const T& val, const C& stamp) {
   auto mutable_position = this->begin() + std::distance(this->cbegin(), position);
   StampedDeque<T, C>::emplace(mutable_position, stamp, val);
   this->update(stamp);

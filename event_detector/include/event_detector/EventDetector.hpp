@@ -45,7 +45,7 @@ class EventDetector : public rclcpp_lifecycle::LifecycleNode {
   /**
    * @brief Time source for the node
    */
-    std::shared_ptr<rclcpp::TimeSource> time_source_;
+  std::shared_ptr<rclcpp::TimeSource> time_source_;
 
  protected:
   /**
@@ -156,7 +156,9 @@ class EventDetector : public rclcpp_lifecycle::LifecycleNode {
    * @param   stamp_override  will be used as buffer stamp if present
    */
   template <typename T>
-  void insertPassthrough(const std::shared_ptr<const T>& sample, const std::string& client_id, const std::string& topic,
+  void insertPassthrough(const std::shared_ptr<const T>& sample,
+                         const std::string& client_id,
+                         const std::string& topic,
                          std::optional<rclcpp::Time> stamp_override = std::optional<rclcpp::Time>());
   /**
    * @brief Function for retrieving a time stamp to associate with a received

@@ -79,8 +79,10 @@ class BufferManager {
      * @param   topic        ROS topic
      * @param   clear_if_time_is_running_backwards  whether to clear the buffer if time is running backwards
      */
-    void insert(const typename std::shared_ptr<const T>& sample, const rclcpp::Time& stamp,
-                const std::string& client_id, const std::string& topic,
+    void insert(const typename std::shared_ptr<const T>& sample,
+                const rclcpp::Time& stamp,
+                const std::string& client_id,
+                const std::string& topic,
                 const bool clear_if_time_is_running_backwards = true);
 
     /**
@@ -113,7 +115,8 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -133,7 +136,9 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const int k, const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const int k,
+                                const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -154,8 +159,10 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const rclcpp::Time& start_time, const rclcpp::Time& end_time,
-                                const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const rclcpp::Time& start_time,
+                                const rclcpp::Time& end_time,
+                                const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -178,8 +185,11 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const int k, const rclcpp::Time& start_time, const rclcpp::Time& end_time,
-                                const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const int k,
+                                const rclcpp::Time& start_time,
+                                const rclcpp::Time& end_time,
+                                const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -193,9 +203,12 @@ class BufferManager {
      *
      * @return  string_map<std::vector<Stamped<T>>>  data samples by topic
      */
-    string_map<std::vector<Stamped<T>>> getWithTopic(const int k, const rclcpp::Time& start_time,
-                                                     const rclcpp::Time& end_time, const std::string& client_id = "",
-                                                     const std::string& frame_id = "", const std::string& topic = "");
+    string_map<std::vector<Stamped<T>>> getWithTopic(const int k,
+                                                     const rclcpp::Time& start_time,
+                                                     const rclcpp::Time& end_time,
+                                                     const std::string& client_id = "",
+                                                     const std::string& frame_id = "",
+                                                     const std::string& topic = "");
 
     /**
      * @brief Returns a string representation of the buffers that are currently present
