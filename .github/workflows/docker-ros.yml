@@ -15,6 +15,22 @@ jobs:
   docker-ros:
     runs-on: ubuntu-latest
     steps:
+      # make room on disk for the large swap file below
+      - name: Free Disk Space (Ubuntu)
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+      # compiling event_detector (upstream) needs >21 GB RAM, but the runner only has 16 GB
+      - name: Increase swap space
+        run: |
+          sudo swapoff -a
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 32G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+          df -h
       - uses: ika-rwth-aachen/docker-ros@main
         with:
           platform: amd64
