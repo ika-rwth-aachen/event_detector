@@ -4,8 +4,9 @@ var searchData=
   ['getclients_1',['getClients',['../classevent__detector_1_1BufferManager_1_1DataBuffers.html#a98514fb5a17264394441a9639f97171d',1,'event_detector::BufferManager::DataBuffers']]],
   ['getconnectedclients_2',['getConnectedClients',['../classevent__detector_1_1EventDetector.html#a19733c8e1d5af6cee46b8741520e9540',1,'event_detector::EventDetector']]],
   ['getframes_3',['getFrames',['../classevent__detector_1_1BufferManager_1_1DataBuffers.html#a450882801de88bcbca060e0aa1c4f975',1,'event_detector::BufferManager::DataBuffers']]],
-  ['getinfo_4',['getinfo',['../classevent__detector_1_1BufferManager_1_1DataBuffers.html#a17695010cc0d77194fb34ab66ad7dbcc',1,'event_detector::BufferManager::DataBuffers::getInfo()'],['../classevent__detector_1_1BufferManager.html#adb870efdddb0f4c27c68af0bb285c0fc',1,'event_detector::BufferManager::getInfo()']]],
-  ['getrulename_5',['getRuleName',['../classevent__detector_1_1AnalysisRule.html#a5df47856fdac650bd2d4ac53d36f9d05',1,'event_detector::AnalysisRule']]],
-  ['getsamplestamp_6',['getSampleStamp',['../classevent__detector_1_1EventDetector.html#ac7abc9231621f745012a5d6326ef532c',1,'event_detector::EventDetector']]],
-  ['getwithtopic_7',['getWithTopic',['../classevent__detector_1_1BufferManager_1_1DataBuffers.html#a18b4fb59217efcc4c4a2df9ead6e3fa3',1,'event_detector::BufferManager::DataBuffers']]]
+  ['gethasrosheader_4',['getHasRosHeader',['../namespaceevent__detector.html#ac01ce90a4d8f7683818eba5678aa4c7c',1,'event_detector']]],
+  ['getinfo_5',['getInfo',['../classevent__detector_1_1BufferManager_1_1DataBuffers.html#a17695010cc0d77194fb34ab66ad7dbcc',1,'event_detector::BufferManager::DataBuffers::getInfo()'],['../classevent__detector_1_1BufferManager.html#adb870efdddb0f4c27c68af0bb285c0fc',1,'event_detector::BufferManager::getInfo()']]],
+  ['getrulename_6',['getRuleName',['../classevent__detector_1_1AnalysisRule.html#a5df47856fdac650bd2d4ac53d36f9d05',1,'event_detector::AnalysisRule']]],
+  ['getsamplestamp_7',['getSampleStamp',['../classevent__detector_1_1EventDetector.html#ac7abc9231621f745012a5d6326ef532c',1,'event_detector::EventDetector']]],
+  ['getwithtopic_8',['getWithTopic',['../classevent__detector_1_1BufferManager_1_1DataBuffers.html#a18b4fb59217efcc4c4a2df9ead6e3fa3',1,'event_detector::BufferManager::DataBuffers']]]
 ];

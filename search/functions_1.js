@@ -1,5 +1,6 @@
 var searchData=
 [
   ['back_0',['back',['../classDifferenceBasedBuffer.html#a647205a6b38f29cf6271068af45fd4a4',1,'DifferenceBasedBuffer::back()'],['../classDifferenceBasedBuffer.html#aed57baa6e6a0a517504d75c1f3f70e98',1,'DifferenceBasedBuffer::back() const']]],
-  ['buffermanager_1',['BufferManager',['../classevent__detector_1_1BufferManager.html#a9845e4c35a58494c84428bf6cbb167ef',1,'event_detector::BufferManager']]]
+  ['benchmark_1',['BENCHMARK',['../buffer__benchmark_8cpp.html#a0de182de48dc41dba3a2d27a96158cb5',1,'BENCHMARK(insert_poses) -&gt; RangeMultiplier(2) -&gt;Range(1, 1&lt;&lt; 10):&#160;buffer_benchmark.cpp'],['../buffer__benchmark_8cpp.html#a4531a4e32fa95eec0c321574d838eb2a',1,'BENCHMARK(insert_pointclouds) -&gt; RangeMultiplier(2) -&gt;Range(1, 1&lt;&lt; 10):&#160;buffer_benchmark.cpp'],['../buffer__benchmark_8cpp.html#aba657fed5d24e6ecbf0d6b3187942594',1,'BENCHMARK(retrieve_pointclouds_from_buffer) -&gt; RangeMultiplier(2) -&gt;Range(1, 1&lt;&lt; 10):&#160;buffer_benchmark.cpp'],['../buffer__benchmark_8cpp.html#a36fb48a683813a0a562f6292ec6d146a',1,'BENCHMARK(retrieve_poses_from_buffer) -&gt; RangeMultiplier(2) -&gt;Range(1, 1&lt;&lt; 10):&#160;buffer_benchmark.cpp']]],
+  ['buffermanager_2',['BufferManager',['../classevent__detector_1_1BufferManager.html#a9845e4c35a58494c84428bf6cbb167ef',1,'event_detector::BufferManager']]]
 ];

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['param_5fsub_5f_0',['param_sub_',['../classevent__detector_1_1EventDetector.html#a1680c8d21faeea8bcf5e57dbc75937ea',1,'event_detector::EventDetector']]],
-  ['parameters_1',['parameters',['../index.html#autotoc_md10',1,'Parameters'],['../index.html#autotoc_md6',1,'Topics, Services, Parameters']]],
+  ['parameters_1',['Parameters',['../index.html#autotoc_md10',1,'Parameters'],['../index.html#autotoc_md6',1,'Topics, Services, Parameters']]],
   ['parameters_5fclient_5f_2',['parameters_client_',['../classevent__detector_1_1EventDetector.html#a19faf9451e0241986ac840b1ed2f0aa7',1,'event_detector::EventDetector']]],
   ['plugin_3',['How to implement a custom action plugin',['../index.html#autotoc_md14',1,'']]],
   ['plugins_4',['Action Plugins',['../index.html#autotoc_md2',1,'']]],
