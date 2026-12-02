@@ -17,6 +17,7 @@ docker-ros:
     BASE_IMAGE: rwthika/ros2:jazzy
     RMW_IMPLEMENTATION: rmw_zenoh_cpp
     COMMAND: ros2 launch event_detector event_detector.launch.py startup_state:=3
+    ENABLE_RECURSIVE_VCS_IMPORT: 'false'
     ENABLE_INDUSTRIAL_CI: 'false'
     TARGET_CMAKE_ARGS: '-DCMAKE_EXPORT_COMPILE_COMMANDS=1'
 
