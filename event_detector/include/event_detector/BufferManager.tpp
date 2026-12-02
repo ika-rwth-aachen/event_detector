@@ -1,26 +1,5 @@
-/** ============================================================================
-MIT License
-
-Copyright (c) 2025 Institute for Automotive Engineering (ika), RWTH Aachen University
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-============================================================================= */
+// Copyright Institute for Automotive Engineering (ika), RWTH Aachen University
+// SPDX-License-Identifier: Apache-2.0
 
 #pragma once
 
@@ -59,8 +38,7 @@ inline const rclcpp::Time getSampleStamp(const Stamped<T>& stamped_sample, const
  * @return  const rclcpp::Time&  timestamp
  */
 template <typename T>
-inline const rclcpp::Time getSampleStamp(const Stamped<T>& stamped_sample, const bool use_msg_stamp,
-                                         const HasRosHeaderYes&) {
+inline const rclcpp::Time getSampleStamp(const Stamped<T>& stamped_sample, const bool use_msg_stamp, const HasRosHeaderYes&) {
   if (use_msg_stamp) {
     rclcpp::Time time_stamp(stamped_sample.msg->header.stamp);
     return time_stamp;
@@ -80,8 +58,7 @@ inline const rclcpp::Time getSampleStamp(const Stamped<T>& stamped_sample, const
  * @return  const rclcpp::Time&  timestamp
  */
 template <typename T>
-inline const rclcpp::Time getSampleStamp(const Stamped<T>& stamped_sample, const bool use_msg_stamp,
-                                         const HasRosHeaderNo&) {
+inline const rclcpp::Time getSampleStamp(const Stamped<T>& stamped_sample, const bool use_msg_stamp, const HasRosHeaderNo&) {
   return stamped_sample.stamp;
 }
 
@@ -98,41 +75,41 @@ template <typename T>
 void BufferManager::DataBuffers<T>::update(const std::vector<ClientConnection>& clients) {
   std::unique_lock lock{reconfigure_mutex_};
 
-#define DATATYPE(TYPE, VAR)                                                                        \
-  if constexpr (std::is_same_v<T, TYPE>) {                                                         \
-    string_map_2d<Buffer<std::shared_ptr<const T>>> new_buffers;                                   \
-    string_map_2d<std::shared_ptr<std::shared_mutex>> new_mutexes;                                 \
-                                                                                                   \
-    /* Reserve capacity for clients */                                                             \
-    new_buffers.reserve(clients.size());                                                           \
-    new_mutexes.reserve(clients.size());                                                           \
-    for (const auto& client : clients) {                                                           \
-      for (const auto& [topic, duration, queue_size] : client.VAR) {                               \
-        auto& client_buffers = buffer_by_client_topic_[client.id];                                 \
-        auto buffer_it = client_buffers.find(topic);                                               \
-        new_buffers[client.id][topic] = (buffer_it != client_buffers.end())                        \
-                                            ? std::move(buffer_it->second)                         \
-                                            : Buffer<std::shared_ptr<const T>>();                  \
-        new_buffers[client.id][topic].setDifference(rclcpp::Duration::from_seconds(duration));     \
-        auto& client_mutexes = mutex_by_client_topic_[client.id];                                  \
-        auto mutex_it = client_mutexes.find(topic);                                                \
-        new_mutexes[client.id][topic] = (mutex_it != client_mutexes.end())                         \
-                                            ? std::move(mutex_it->second)                          \
-                                            : std::make_shared<std::shared_mutex>();               \
-      }                                                                                            \
-    }                                                                                              \
-    buffer_by_client_topic_ = std::move(new_buffers);                                              \
-    mutex_by_client_topic_ = std::move(new_mutexes);                                               \
+#define DATATYPE(TYPE, VAR)                                                                                           \
+  if constexpr (std::is_same_v<T, TYPE>) {                                                                            \
+    string_map_2d<Buffer<std::shared_ptr<const T>>> new_buffers;                                                      \
+    string_map_2d<std::shared_ptr<std::shared_mutex>> new_mutexes;                                                    \
+                                                                                                                      \
+    /* Reserve capacity for clients */                                                                                \
+    new_buffers.reserve(clients.size());                                                                              \
+    new_mutexes.reserve(clients.size());                                                                              \
+    for (const auto& client : clients) {                                                                              \
+      for (const auto& [topic, duration, queue_size] : client.VAR) {                                                  \
+        auto& client_buffers = buffer_by_client_topic_[client.id];                                                    \
+        auto buffer_it = client_buffers.find(topic);                                                                  \
+        new_buffers[client.id][topic] =                                                                               \
+            (buffer_it != client_buffers.end()) ? std::move(buffer_it->second) : Buffer<std::shared_ptr<const T>>();  \
+        new_buffers[client.id][topic].setDifference(rclcpp::Duration::from_seconds(duration));                        \
+        auto& client_mutexes = mutex_by_client_topic_[client.id];                                                     \
+        auto mutex_it = client_mutexes.find(topic);                                                                   \
+        new_mutexes[client.id][topic] =                                                                               \
+            (mutex_it != client_mutexes.end()) ? std::move(mutex_it->second) : std::make_shared<std::shared_mutex>(); \
+      }                                                                                                               \
+    }                                                                                                                 \
+    buffer_by_client_topic_ = std::move(new_buffers);                                                                 \
+    mutex_by_client_topic_ = std::move(new_mutexes);                                                                  \
   }
 #include "event_detector/datatypes.macro"
 #undef DATATYPE
 }
 
 template <typename T>
-bool BufferManager::DataBuffers<T>::timeIsRunningBackwards(const std::string& client_id, const std::string& topic,
+bool BufferManager::DataBuffers<T>::timeIsRunningBackwards(const std::string& client_id,
+                                                           const std::string& topic,
                                                            const rclcpp::Time& stamp) {
   // initialize last_stamp_by_client_topic_
-  if (last_stamp_by_client_topic_.find(client_id) == last_stamp_by_client_topic_.end() || last_stamp_by_client_topic_[client_id].find(topic) == last_stamp_by_client_topic_[client_id].end()) {
+  if (last_stamp_by_client_topic_.find(client_id) == last_stamp_by_client_topic_.end() ||
+      last_stamp_by_client_topic_[client_id].find(topic) == last_stamp_by_client_topic_[client_id].end()) {
     last_stamp_by_client_topic_[client_id][topic] = rclcpp::Time(0, 0, stamp.get_clock_type());
   }
 
@@ -145,8 +122,10 @@ bool BufferManager::DataBuffers<T>::timeIsRunningBackwards(const std::string& cl
 }
 
 template <typename T>
-void BufferManager::DataBuffers<T>::insert(const typename std::shared_ptr<const T>& sample, const rclcpp::Time& stamp,
-                                           const std::string& client_id, const std::string& topic,
+void BufferManager::DataBuffers<T>::insert(const typename std::shared_ptr<const T>& sample,
+                                           const rclcpp::Time& stamp,
+                                           const std::string& client_id,
+                                           const std::string& topic,
                                            const bool clear_if_time_is_running_backwards) {
   std::shared_lock lock{reconfigure_mutex_};
 
@@ -164,8 +143,7 @@ void BufferManager::DataBuffers<T>::insert(const typename std::shared_ptr<const 
   auto& buffer_by_topic = buffer_by_client_topic_.at(client_id);
   auto& mutex_by_topic = mutex_by_client_topic_.at(client_id);
   if (buffer_by_topic.find(topic) == buffer_by_topic.end() || mutex_by_topic.find(topic) == mutex_by_topic.end()) {
-    RCLCPP_ERROR(rclcpp::get_logger("event_detector"), "Buffer for topic '%s' has not yet been initialized",
-                 topic.c_str());
+    RCLCPP_ERROR(rclcpp::get_logger("event_detector"), "Buffer for topic '%s' has not yet been initialized", topic.c_str());
     return;
   }
 
@@ -217,32 +195,39 @@ std::vector<std::string> BufferManager::DataBuffers<T>::getFrames(const std::str
 }
 
 template <typename T>
-std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const std::string& client_id, const std::string& frame_id,
+std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const std::string& client_id,
+                                                           const std::string& frame_id,
                                                            const std::string& topic) {
   return this->get(-1, client_id, frame_id, topic);
 }
 
 template <typename T>
-std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const int k, const std::string& client_id,
-                                                           const std::string& frame_id, const std::string& topic) {
+std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const int k,
+                                                           const std::string& client_id,
+                                                           const std::string& frame_id,
+                                                           const std::string& topic) {
   rclcpp::Time zero(0, 0, RCL_ROS_TIME);
   return this->get(k, zero, zero, client_id, frame_id, topic);
 }
 
 template <typename T>
-std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const rclcpp::Time& start_time, const rclcpp::Time& end_time,
-                                                           const std::string& client_id, const std::string& frame_id,
+std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const rclcpp::Time& start_time,
+                                                           const rclcpp::Time& end_time,
+                                                           const std::string& client_id,
+                                                           const std::string& frame_id,
                                                            const std::string& topic) {
   return this->get(-1, start_time, end_time, client_id, frame_id, topic);
 }
 
 template <typename T>
-std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const int k, const rclcpp::Time& start_time,
-                                                           const rclcpp::Time& end_time, const std::string& client_id,
-                                                           const std::string& frame_id, const std::string& topic) {
+std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const int k,
+                                                           const rclcpp::Time& start_time,
+                                                           const rclcpp::Time& end_time,
+                                                           const std::string& client_id,
+                                                           const std::string& frame_id,
+                                                           const std::string& topic) {
   // merge samples by topic
-  string_map<std::vector<Stamped<T>>> samples_by_topic =
-      this->getWithTopic(k, start_time, end_time, client_id, frame_id, topic);
+  string_map<std::vector<Stamped<T>>> samples_by_topic = this->getWithTopic(k, start_time, end_time, client_id, frame_id, topic);
   if (samples_by_topic.size() == 1) {
     return samples_by_topic.begin()->second;
   }
@@ -253,18 +238,19 @@ std::vector<Stamped<T>> BufferManager::DataBuffers<T>::get(const int k, const rc
   }
 
   // sort all samples by stamp
-  auto comp = [](const Stamped<T>& s1, const Stamped<T>& s2) {
-    return s1.stamp < s2.stamp;
-  };
+  auto comp = [](const Stamped<T>& s1, const Stamped<T>& s2) { return s1.stamp < s2.stamp; };
   std::sort(samples.begin(), samples.end(), comp);
 
   return samples;
 }
 
 template <typename T>
-string_map<std::vector<Stamped<T>>> BufferManager::DataBuffers<T>::getWithTopic(
-    const int k, const rclcpp::Time& start_time, const rclcpp::Time& end_time, const std::string& client_id,
-    const std::string& frame_id, const std::string& topic) {
+string_map<std::vector<Stamped<T>>> BufferManager::DataBuffers<T>::getWithTopic(const int k,
+                                                                                const rclcpp::Time& start_time,
+                                                                                const rclcpp::Time& end_time,
+                                                                                const std::string& client_id,
+                                                                                const std::string& frame_id,
+                                                                                const std::string& topic) {
   RCLCPP_DEBUG(rclcpp::get_logger("event_detector"), "BufferManager::DataBuffers<T>::getWithTopic started");
   std::shared_lock lock{reconfigure_mutex_};
 
@@ -346,8 +332,7 @@ void BufferManager::DataBuffers<T>::clearBuffer(const std::string& client_id, co
   auto& buffer_by_topic = buffer_by_client_topic_.at(client_id);
   auto& mutex_by_topic = mutex_by_client_topic_.at(client_id);
   if (buffer_by_topic.find(topic) == buffer_by_topic.end() || mutex_by_topic.find(topic) == mutex_by_topic.end()) {
-    RCLCPP_ERROR(rclcpp::get_logger("event_detector"), "Buffer for topic '%s' has not yet been initialized",
-                 topic.c_str());
+    RCLCPP_ERROR(rclcpp::get_logger("event_detector"), "Buffer for topic '%s' has not yet been initialized", topic.c_str());
     return;
   }
 

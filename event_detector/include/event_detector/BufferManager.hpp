@@ -1,26 +1,5 @@
-/** ============================================================================
-MIT License
-
-Copyright (c) 2025 Institute for Automotive Engineering (ika), RWTH Aachen University
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-============================================================================= */
+// Copyright Institute for Automotive Engineering (ika), RWTH Aachen University
+// SPDX-License-Identifier: Apache-2.0
 
 #pragma once
 
@@ -100,8 +79,10 @@ class BufferManager {
      * @param   topic        ROS topic
      * @param   clear_if_time_is_running_backwards  whether to clear the buffer if time is running backwards
      */
-    void insert(const typename std::shared_ptr<const T>& sample, const rclcpp::Time& stamp,
-                const std::string& client_id, const std::string& topic,
+    void insert(const typename std::shared_ptr<const T>& sample,
+                const rclcpp::Time& stamp,
+                const std::string& client_id,
+                const std::string& topic,
                 const bool clear_if_time_is_running_backwards = true);
 
     /**
@@ -134,7 +115,8 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -154,7 +136,9 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const int k, const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const int k,
+                                const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -175,8 +159,10 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const rclcpp::Time& start_time, const rclcpp::Time& end_time,
-                                const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const rclcpp::Time& start_time,
+                                const rclcpp::Time& end_time,
+                                const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -199,8 +185,11 @@ class BufferManager {
      *
      * @return  std::vector<Stamped<T>>  data samples
      */
-    std::vector<Stamped<T>> get(const int k, const rclcpp::Time& start_time, const rclcpp::Time& end_time,
-                                const std::string& client_id = "", const std::string& frame_id = "",
+    std::vector<Stamped<T>> get(const int k,
+                                const rclcpp::Time& start_time,
+                                const rclcpp::Time& end_time,
+                                const std::string& client_id = "",
+                                const std::string& frame_id = "",
                                 const std::string& topic = "");
 
     /**
@@ -214,9 +203,12 @@ class BufferManager {
      *
      * @return  string_map<std::vector<Stamped<T>>>  data samples by topic
      */
-    string_map<std::vector<Stamped<T>>> getWithTopic(const int k, const rclcpp::Time& start_time,
-                                                     const rclcpp::Time& end_time, const std::string& client_id = "",
-                                                     const std::string& frame_id = "", const std::string& topic = "");
+    string_map<std::vector<Stamped<T>>> getWithTopic(const int k,
+                                                     const rclcpp::Time& start_time,
+                                                     const rclcpp::Time& end_time,
+                                                     const std::string& client_id = "",
+                                                     const std::string& frame_id = "",
+                                                     const std::string& topic = "");
 
     /**
      * @brief Returns a string representation of the buffers that are currently present

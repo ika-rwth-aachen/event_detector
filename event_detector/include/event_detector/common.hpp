@@ -1,26 +1,5 @@
-/** ============================================================================
-MIT License
-
-Copyright (c) 2025 Institute for Automotive Engineering (ika), RWTH Aachen University
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-============================================================================= */
+// Copyright Institute for Automotive Engineering (ika), RWTH Aachen University
+// SPDX-License-Identifier: Apache-2.0
 
 #pragma once
 
@@ -63,11 +42,11 @@ using string_map_2d = std::unordered_map<std::string, string_map<T>>;
  * @brief Struct containing all data topics from a connected client
  */
 struct ClientConnection {
-  std::string id;          ///< client ID
-  std::string name;        ///< client name
-  std::string base_frame;  ///< name of base frame
-  std::string tf_prefix;   ///< prefix of frames
-  bool buffer_all_tf = false;  ///< whether to store the full /tf topic for this client
+  std::string id;                     ///< client ID
+  std::string name;                   ///< client name
+  std::string base_frame;             ///< name of base frame
+  std::string tf_prefix;              ///< prefix of frames
+  bool buffer_all_tf = false;         ///< whether to store the full /tf topic for this client
   bool buffer_all_tf_static = false;  ///< whether to store the full /tf_static topic for this client
 #define DATATYPE(TYPE, VAR) \
   std::vector<std::tuple<std::string, double, int>> VAR;  ///< TYPE topics with buffer time and subscriber queue size
@@ -86,9 +65,25 @@ struct HasRosHeader : HasRosHeaderNo {};
 template <typename T>
 struct HasRosHeader<T, decltype(T::header)> : HasRosHeaderYes {};
 
+/**
+ * @brief Checks whether a ROS message has a `header` member of type `std_msgs::msg::Header`.
+ *
+ * @tparam  T  ROS message type
+ *
+ * @return  true if the message has a ROS header, false otherwise
+ */
 template <typename T>
 bool hasRosHeader(const T&);
 
+/**
+ * @brief Returns a tag object indicating whether a ROS message has a `header` member of type `std_msgs::msg::Header`.
+ *
+ * Used for tag dispatching between overloads for ROS messages with and without header.
+ *
+ * @tparam  T  ROS message type
+ *
+ * @return  tag object derived from `HasRosHeaderYes` if the message has a ROS header, from `HasRosHeaderNo` otherwise
+ */
 template <typename T>
 HasRosHeader<T> getHasRosHeader(const T&);
 
