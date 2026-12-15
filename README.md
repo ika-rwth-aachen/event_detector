@@ -1,16 +1,17 @@
 # *Event Detector —* A Modular Event Detection Framework for ROS 2
 
 <p align="center">
-  <!--<img src="https://img.shields.io/github/v/release/ika-rwth-aachen/event_detector"/>-->
-  <img src="https://img.shields.io/github/license/ika-rwth-aachen/event_detector"/>
-  <!--<a href="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/docker-ros.yml"><img src="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/docker-ros.yml/badge.svg"/></a>-->
-  <a href="https://ika-rwth-aachen.github.io/event_detector/"><img src="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/doc.yml/badge.svg"/></a>
-  <img src="https://img.shields.io/badge/ROS 2-jazzy-293754"/>
-  <a href="https://github.com/ika-rwth-aachen/event_detector"><img src="https://img.shields.io/github/stars/ika-rwth-aachen/event_detector?style=social"/></a>
+  <a href="https://www.ros.org"><img src="https://img.shields.io/badge/ROS 2-jazzy-22314e"/></a>
+  <a href="https://github.com/ika-rwth-aachen/event_detector/releases/latest"><img src="https://img.shields.io/github/v/release/ika-rwth-aachen/event_detector"/></a>
+  <a href="https://github.com/ika-rwth-aachen/event_detector/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ika-rwth-aachen/event_detector"/></a>
+  <br>
+  <a href="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/docker-ros.yml"><img src="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/docker-ros.yml/badge.svg"/></a>
+  <a href="https://ika-rwth-aachen.github.io/event_detector/"><img src="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/docs.yml/badge.svg"/></a>
+  <a href="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/consistency.yml"><img src="https://github.com/ika-rwth-aachen/event_detector/actions/workflows/consistency.yml/badge.svg"/></a>
 </p>
 
 <p align="center">
-⸻ <b><i><a href="#quick-start">Quick Start</a></i></b> | <b><i><a href="#action-plugins">Action Plugins</a></i></b> |  <b><i><a href="#installation">Installation</a></i></b> | <b><i><a href="#documentation">Documentation</a></i></b> | <b><i><a href="#research-article">Research Article</a></i></b> | <b><i><a href="#acknowledgements">Acknowledgements</a></i></b> ⸻
+<b><i><a href="#quick-start">Quick Start</a></i></b> | <b><i><a href="#action-plugins">Action Plugins</a></i></b> |  <b><i><a href="#installation">Installation</a></i></b> | <b><i><a href="#documentation">Documentation</a></i></b> | <b><i><a href="#research-article">Research Article</a></i></b> | <b><i><a href="#acknowledgements">Acknowledgements</a></i></b>
 </p>
 
 The ***event detector*** is a generic and modular event detection framework for ROS 2 applications. With the event detector, you can automatically ...

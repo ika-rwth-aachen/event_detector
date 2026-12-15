@@ -1,26 +1,5 @@
-/** ============================================================================
-MIT License
-
-Copyright (c) 2025 Institute for Automotive Engineering (ika), RWTH Aachen University
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-============================================================================= */
+// Copyright Institute for Automotive Engineering (ika), RWTH Aachen University
+// SPDX-License-Identifier: Apache-2.0
 
 #include "event_detector/AnalysisManager.hpp"
 #include "event_detector/EventDetector.hpp"
@@ -29,14 +8,11 @@ SOFTWARE.
 #include <iterator>
 #include <sstream>
 
-
-namespace event_detector
-{
+namespace event_detector {
 
 AnalysisManager::AnalysisManager(EventDetector* ed, std::shared_ptr<BufferManager> buffer, const double default_period)
     : ed_(ed), buffer_(buffer), default_period_(default_period) {
-  rule_loader_ =
-      std::make_shared<pluginlib::ClassLoader<AnalysisRule>>("event_detector", "event_detector::AnalysisRule");
+  rule_loader_ = std::make_shared<pluginlib::ClassLoader<AnalysisRule>>("event_detector", "event_detector::AnalysisRule");
 
   this->loadRules();
 }
@@ -84,23 +60,19 @@ void AnalysisManager::togglePeriodicAnalysis(const std::string& rule_name, const
 
       // Create a timer that uses the node's clock (which respects use_sim_time)
       rclcpp::TimerBase::SharedPtr timer =
-          rclcpp::create_timer(ed_->get_node_base_interface(),
-                               ed_->get_node_timers_interface(),
-                               ed_->get_clock(),
-                               rclcpp::Duration::from_seconds(period),
-                               std::move(callback),
+          rclcpp::create_timer(ed_->get_node_base_interface(), ed_->get_node_timers_interface(), ed_->get_clock(),
+                               rclcpp::Duration::from_seconds(period), std::move(callback),
                                ed_->get_node_base_interface()->get_default_callback_group());
 
       analysis_timers_[rule_name] = timer;
-      RCLCPP_INFO(ed_->get_logger(), "Started periodic execution of rule '%s', will run analysis every %.3fs",
-                  rule_name.c_str(), period);
+      RCLCPP_INFO(ed_->get_logger(), "Started periodic execution of rule '%s', will run analysis every %.3fs", rule_name.c_str(),
+                  period);
     } else {
       // Stop periodic analysis if the period is non-positive
       auto it = analysis_timers_.find(rule_name);
       if (it != analysis_timers_.end()) {
         analysis_timers_.erase(it);
-        RCLCPP_INFO(ed_->get_logger(), "Stopped periodic execution of rule '%s' due to non-positive period",
-                    rule_name.c_str());
+        RCLCPP_INFO(ed_->get_logger(), "Stopped periodic execution of rule '%s' due to non-positive period", rule_name.c_str());
       }
     }
   } else {
