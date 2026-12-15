@@ -111,6 +111,13 @@ event_detector:
           # - sensor_msgs__RelativeHumidity
           # - sensor_msgs__Temperature
           # - sensor_msgs__TimeReference
+          # - shadow_mode_detection_eval_msgs__AggregatedMetrics
+          # - shadow_mode_detection_eval_msgs__DetectionEvalMetrics
+          # - shadow_mode_detection_eval_msgs__DiscrepancyCategory
+          # - shadow_mode_detection_eval_msgs__FrameMetrics
+          # - shadow_mode_detection_eval_msgs__ModelInfo
+          # - shadow_mode_detection_eval_msgs__ObjectDiscrepancy
+          # - shadow_mode_detection_eval_msgs__TriggerEvent
           # - shape_msgs__Mesh
           # - shape_msgs__MeshTriangle
           # - shape_msgs__Plane
