@@ -1,4 +1,8 @@
 repositories:
+  application_monitoring_interfaces:
+    type: git
+    url: https://github.com/ika-rwth-aachen/application_monitoring_interfaces.git
+    version: v1.0.0
   cloudini:
     type: git
     url: https://github.com/facontidavide/cloudini.git
